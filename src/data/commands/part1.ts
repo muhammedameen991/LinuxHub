@@ -1,0 +1,321 @@
+import type { CompactCommand } from '../../types/command';
+
+export const COMMANDS_PART_1: CompactCommand[] = [
+  // =========================================================================
+  // 1. Basic Linux Commands (18)
+  // =========================================================================
+  ['Print Working Directory', 'pwd', 'Basic Linux Commands', 'Display the full path of your current directory.', 'Safe', 'All Linux', ['path', 'directory', 'location', 'navigation'], { beginnerFriendly: true, popular: true, explanation: 'Shows the absolute filesystem path starting from / so you always know where you are in the terminal.' }],
+  ['List Directory Contents', 'ls', 'Basic Linux Commands', 'List files and folders in the current directory.', 'Safe', 'All Linux', ['list', 'files', 'folders'], { beginnerFriendly: true, popular: true }],
+  ['List All Files with Details', 'ls -lah', 'Basic Linux Commands', 'List all files including hidden dotfiles with human-readable sizes.', 'Safe', 'All Linux', ['list', 'hidden', 'sizes', 'permissions'], { beginnerFriendly: true, popular: true, explanation: '-l shows long details, -a includes hidden files starting with a dot, and -h prints sizes in KB/MB/GB.' }],
+  ['Change Directory', 'cd /path/to/dir', 'Basic Linux Commands', 'Navigate to a specified directory path.', 'Safe', 'All Linux', ['navigate', 'folder', 'directory'], { beginnerFriendly: true, popular: true, examples: ['cd /var/log', 'cd ~/Documents'] }],
+  ['Go to Home Directory', 'cd ~', 'Basic Linux Commands', 'Return directly to your user home directory.', 'Safe', 'All Linux', ['home', 'navigate', 'shortcut'], { beginnerFriendly: true }],
+  ['Move Up One Directory', 'cd ..', 'Basic Linux Commands', 'Switch to the parent directory above the current folder.', 'Safe', 'All Linux', ['parent', 'navigate', 'up'], { beginnerFriendly: true }],
+  ['Switch to Previous Directory', 'cd -', 'Basic Linux Commands', 'Jump back to the directory you were in previously.', 'Safe', 'All Linux', ['back', 'toggle', 'navigate'], { beginnerFriendly: true }],
+  ['Clear Terminal Screen', 'clear', 'Basic Linux Commands', 'Clear visible terminal output (or press Ctrl+L).', 'Safe', 'All Linux', ['screen', 'clean', 'terminal'], { beginnerFriendly: true }],
+  ['Print Text to Terminal', 'echo "Hello Linux"', 'Basic Linux Commands', 'Display a line of text or variable value in standard output.', 'Safe', 'All Linux', ['print', 'output', 'text'], { beginnerFriendly: true }],
+  ['Open Command Manual', 'man ls', 'Basic Linux Commands', 'Read the built-in manual page for any Linux command.', 'Safe', 'All Linux', ['help', 'docs', 'manual'], { beginnerFriendly: true, popular: true, syntax: 'man <command>', examples: ['man grep', 'man systemctl'] }],
+  ['Show Brief Command Summary', 'whatis ls', 'Basic Linux Commands', 'Display a one-line manual description of a command.', 'Safe', 'All Linux', ['help', 'summary', 'docs'], { beginnerFriendly: true, syntax: 'whatis <command>' }],
+  ['Check Command Location', 'which python3', 'Basic Linux Commands', 'Show the full path of an executable found in PATH.', 'Safe', 'All Linux', ['path', 'binary', 'locate'], { beginnerFriendly: true, syntax: 'which <program>' }],
+  ['Describe Command Type', 'type ls', 'Basic Linux Commands', 'Show whether a command is an alias, builtin, or binary file.', 'Safe', 'All Linux', ['alias', 'builtin', 'binary'], { beginnerFriendly: true }],
+  ['View Command History', 'history', 'Basic Linux Commands', 'Display previously executed terminal commands.', 'Safe', 'All Linux', ['history', 'past', 'recall'], { beginnerFriendly: true, popular: true }],
+  ['Display Current Date & Time', 'date', 'Basic Linux Commands', 'Print the system date, time, and timezone.', 'Safe', 'All Linux', ['time', 'clock', 'timezone'], { beginnerFriendly: true }],
+  ['Show Monthly Calendar', 'cal', 'Basic Linux Commands', 'Print a formatted calendar for the current month.', 'Safe', 'All Linux', ['calendar', 'month', 'date'], { beginnerFriendly: true }],
+  ['Exit Terminal Session', 'exit', 'Basic Linux Commands', 'Close the current shell or log out of an SSH session.', 'Safe', 'All Linux', ['quit', 'logout', 'close'], { beginnerFriendly: true }],
+  ['Show Built-in Help Flag', 'ls --help', 'Basic Linux Commands', 'Print quick usage options directly in the terminal.', 'Safe', 'All Linux', ['help', 'flags', 'options'], { beginnerFriendly: true, syntax: '<command> --help' }],
+
+  // =========================================================================
+  // 2. File Management (19)
+  // =========================================================================
+  ['Create Empty File', 'touch notes.txt', 'File Management', 'Create a new empty file or update its modification timestamp.', 'Safe', 'All Linux', ['create', 'empty', 'timestamp'], { beginnerFriendly: true, popular: true, syntax: 'touch <filename>' }],
+  ['View Entire File Contents', 'cat file.txt', 'File Management', 'Print the complete contents of a text file to the terminal.', 'Safe', 'All Linux', ['read', 'view', 'print'], { beginnerFriendly: true, popular: true, syntax: 'cat <filename>' }],
+  ['View File Page by Page', 'less file.txt', 'File Management', 'Scroll smoothly through large files without loading everything at once.', 'Safe', 'All Linux', ['pager', 'read', 'scroll'], { beginnerFriendly: true, explanation: 'Use arrow keys or Space to scroll, / to search, and q to quit.' }],
+  ['Show First 10 Lines', 'head -n 10 file.txt', 'File Management', 'Display the beginning lines of a file.', 'Safe', 'All Linux', ['top', 'preview', 'lines'], { beginnerFriendly: true, syntax: 'head -n <count> <file>' }],
+  ['Show Last 20 Lines', 'tail -n 20 file.txt', 'File Management', 'Display the final lines of a file.', 'Safe', 'All Linux', ['bottom', 'end', 'lines'], { beginnerFriendly: true, syntax: 'tail -n <count> <file>' }],
+  ['Copy a File', 'cp source.txt backup.txt', 'File Management', 'Duplicate a file to a new name or destination path.', 'Safe', 'All Linux', ['copy', 'duplicate'], { beginnerFriendly: true, popular: true, syntax: 'cp <source> <destination>' }],
+  ['Copy File Interactively', 'cp -i source.txt dest.txt', 'File Management', 'Prompt before overwriting an existing destination file.', 'Safe', 'All Linux', ['copy', 'safe', 'prompt'], { beginnerFriendly: true }],
+  ['Move or Rename File', 'mv old.txt new.txt', 'File Management', 'Rename a file or move it into another directory.', 'Caution', 'All Linux', ['move', 'rename'], { beginnerFriendly: true, popular: true, riskWarning: 'Overwrites an existing file at the destination unless -i or -n is passed.' }],
+  ['Move Without Overwriting', 'mv -n source.txt dest/', 'File Management', 'Move a file only if the destination filename does not already exist.', 'Safe', 'All Linux', ['move', 'noclobber', 'safe'], { beginnerFriendly: true }],
+  ['Delete a Single File', 'rm file.txt', 'File Management', 'Permanently remove a file without sending it to Trash.', 'Caution', 'All Linux', ['delete', 'remove'], { riskWarning: 'Deleted files bypass the desktop Trash and cannot be easily recovered.' }],
+  ['Delete File with Prompt', 'rm -i file.txt', 'File Management', 'Ask for confirmation before deleting each file.', 'Caution', 'All Linux', ['delete', 'confirm', 'safe'], { beginnerFriendly: true }],
+  ['Create Symbolic Link', 'ln -s /target/file linkname', 'File Management', 'Create a shortcut symlink pointing to another file or folder.', 'Safe', 'All Linux', ['symlink', 'shortcut', 'link'], { syntax: 'ln -s <target> <link_name>' }],
+  ['Identify File Type', 'file document.bin', 'File Management', 'Detect the true format of a file regardless of its extension.', 'Safe', 'All Linux', ['mime', 'format', 'inspect'], { beginnerFriendly: true }],
+  ['Show Detailed File Metadata', 'stat file.txt', 'File Management', 'Display file size, inode, permissions, and exact timestamps.', 'Safe', 'All Linux', ['inode', 'mtime', 'metadata']],
+  ['Count Lines, Words, Bytes', 'wc -l file.txt', 'File Management', 'Count lines (-l), words (-w), or characters in a file.', 'Safe', 'All Linux', ['count', 'lines', 'words'], { beginnerFriendly: true }],
+  ['Compare Two Files Line by Line', 'diff -u file1.txt file2.txt', 'File Management', 'Show unified differences between two text files.', 'Safe', 'All Linux', ['compare', 'patch', 'changes']],
+  ['Edit File in Nano', 'nano file.txt', 'File Management', 'Open a beginner-friendly terminal text editor.', 'Safe', 'All Linux', ['editor', 'edit', 'text'], { beginnerFriendly: true, popular: true }],
+  ['Securely Shred a File', 'shred -u -z secret.txt', 'File Management', 'Overwrite file contents with random data and zeros before deleting.', 'Advanced', 'All Linux', ['wipe', 'secure-delete', 'privacy'], { riskWarning: 'Irrecoverably destroys file data; less effective on copy-on-write filesystems like Btrfs.' }],
+  ['Split Large File into Chunks', 'split -b 100M bigfile.iso part_', 'File Management', 'Divide a large file into smaller fixed-size pieces.', 'Safe', 'All Linux', ['split', 'chunks', 'archive']],
+
+  // =========================================================================
+  // 3. Folder Management (18)
+  // =========================================================================
+  ['Create New Directory', 'mkdir projects', 'Folder Management', 'Create a single new directory in the current location.', 'Safe', 'All Linux', ['create', 'folder', 'directory'], { beginnerFriendly: true, popular: true }],
+  ['Create Nested Directories', 'mkdir -p app/src/components', 'Folder Management', 'Create parent and child directories together in one command.', 'Safe', 'All Linux', ['nested', 'parents', 'folder'], { beginnerFriendly: true, popular: true }],
+  ['Remove Empty Directory', 'rmdir old_folder', 'Folder Management', 'Safely delete a folder only if it contains no files.', 'Safe', 'All Linux', ['delete', 'empty', 'folder'], { beginnerFriendly: true }],
+  ['Remove Directory Recursively', 'rm -ri target_folder', 'Folder Management', 'Delete a directory and its contents with interactive confirmation.', 'Caution', 'All Linux', ['delete', 'recursive', 'prompt'], { riskWarning: 'Confirms each deletion; omit -i only when completely certain.' }],
+  ['Force Delete Directory Tree', 'rm -rf build/', 'Folder Management', 'Forcefully delete a directory and everything inside it without prompting.', 'Advanced', 'All Linux', ['delete', 'force', 'recursive'], { riskWarning: 'Extremely destructive! Double-check the path before pressing Enter.' }],
+  ['Copy Entire Directory', 'cp -r source_dir/ dest_dir/', 'Folder Management', 'Recursively copy a directory and all nested files.', 'Safe', 'All Linux', ['copy', 'recursive', 'folder'], { beginnerFriendly: true }],
+  ['Copy Directory Preserving Attributes', 'cp -a source_dir/ dest_dir/', 'Folder Management', 'Archive copy preserving symlinks, timestamps, and permissions.', 'Safe', 'All Linux', ['archive', 'permissions', 'backup']],
+  ['Display Directory Tree', 'tree -L 2', 'Folder Management', 'Print a visual tree of subdirectories up to 2 levels deep.', 'Safe', 'All Linux', ['tree', 'structure', 'hierarchy'], { beginnerFriendly: true }],
+  ['Check Folder Size', 'du -sh folder_name/', 'Folder Management', 'Calculate total disk space used by a specific folder.', 'Safe', 'All Linux', ['size', 'disk', 'usage'], { beginnerFriendly: true, popular: true }],
+  ['Rank Largest Subfolders', 'du -h --max-depth=1 | sort -hr', 'Folder Management', 'List immediate subdirectories sorted from largest to smallest.', 'Safe', 'All Linux', ['size', 'sort', 'cleanup']],
+  ['List Only Directories', 'ls -d */', 'Folder Management', 'Display only subdirectories in the current folder.', 'Safe', 'All Linux', ['list', 'folders', 'filter'], { beginnerFriendly: true }],
+  ['Push Directory to Stack', 'pushd /var/www', 'Folder Management', 'Change directory while saving your previous location onto a stack.', 'Safe', 'All Linux', ['stack', 'navigate', 'shell']],
+  ['Pop Directory from Stack', 'popd', 'Folder Management', 'Return to the most recently saved directory from pushd.', 'Safe', 'All Linux', ['stack', 'return', 'navigate']],
+  ['Print Directory Stack', 'dirs -v', 'Folder Management', 'List directories currently saved in the shell navigation stack.', 'Safe', 'All Linux', ['stack', 'paths']],
+  ['Create Temporary Directory', 'mktemp -d', 'Folder Management', 'Safely create a unique temporary folder inside /tmp.', 'Safe', 'All Linux', ['temp', 'scripting', 'safe']],
+  ['Get Absolute Folder Path', 'realpath .', 'Folder Management', 'Resolve symlinks and relative segments into a canonical absolute path.', 'Safe', 'All Linux', ['path', 'resolve', 'canonical']],
+  ['Extract Directory Name from Path', 'dirname /etc/nginx/nginx.conf', 'Folder Management', 'Return only the parent directory portion of a file path.', 'Safe', 'All Linux', ['path', 'scripting', 'parse']],
+  ['Create Folder and Enter It', 'mkdir -p workspace && cd workspace', 'Folder Management', 'Create a directory and immediately switch into it.', 'Safe', 'All Linux', ['create', 'cd', 'workflow'], { beginnerFriendly: true }],
+
+  // =========================================================================
+  // 4. File Permissions (18)
+  // =========================================================================
+  ['Make Script Executable', 'chmod +x script.sh', 'File Permissions', 'Grant execute permission so a script or binary can run.', 'Safe', 'All Linux', ['executable', 'script', 'chmod'], { beginnerFriendly: true, popular: true }],
+  ['Set Standard File Permissions (644)', 'chmod 644 file.txt', 'File Permissions', 'Allow owner read/write and everyone else read-only access.', 'Safe', 'All Linux', ['chmod', 'octal', '644'], { beginnerFriendly: true }],
+  ['Set Private Key Permissions (600)', 'chmod 600 ~/.ssh/id_ed25519', 'File Permissions', 'Restrict read/write access strictly to the file owner.', 'Safe', 'All Linux', ['ssh', 'private', 'security'], { popular: true }],
+  ['Set Standard Directory Permissions (755)', 'chmod 755 public_dir/', 'File Permissions', 'Give owner full access and allow others to read and enter.', 'Safe', 'All Linux', ['directory', '755', 'chmod']],
+  ['Set Recursive Permissions Safely', 'chmod -R u+rwX,go+rX folder/', 'File Permissions', 'Apply execute bit only to directories and already-executable files.', 'Caution', 'All Linux', ['recursive', 'capital-X', 'chmod'], { riskWarning: 'Prefer capital X over +x so regular text files do not become executable.' }],
+  ['Change File Owner and Group', 'sudo chown user:group file.txt', 'File Permissions', 'Transfer ownership of a file to another user and group.', 'Caution', 'All Linux', ['owner', 'chown', 'sudo'], { popular: true, riskWarning: 'Requires sudo; changing ownership of system files can break services.' }],
+  ['Recursively Own Project Folder', 'sudo chown -R $USER:$USER ./project', 'File Permissions', 'Take ownership of an entire folder and its contents for your user.', 'Caution', 'All Linux', ['chown', 'recursive', 'sudo'], { riskWarning: 'Never run chown -R on / or system directories like /etc or /usr.' }],
+  ['Change File Group Only', 'sudo chgrp www-data /var/www/html', 'File Permissions', 'Update only the group ownership of a file or directory.', 'Caution', 'All Linux', ['group', 'chgrp', 'sudo']],
+  ['View Default Creation Mask', 'umask', 'File Permissions', 'Display the default permission mask applied to new files.', 'Safe', 'All Linux', ['umask', 'defaults', 'mask']],
+  ['View Access Control List (ACL)', 'getfacl file.txt', 'File Permissions', 'Inspect fine-grained POSIX ACL permissions on a file.', 'Safe', 'All Linux', ['acl', 'permissions', 'audit']],
+  ['Grant User ACL Read/Write', 'setfacl -m u:alice:rw file.txt', 'File Permissions', 'Grant a specific user read/write access without changing file owner.', 'Caution', 'All Linux', ['acl', 'setfacl', 'user']],
+  ['Remove All Extended ACLs', 'setfacl -b file.txt', 'File Permissions', 'Strip all extended ACL entries and keep standard permissions.', 'Caution', 'All Linux', ['acl', 'reset', 'remove']],
+  ['Set Sticky Bit on Shared Folder', 'chmod +t /shared/dropzone', 'File Permissions', 'Prevent users from deleting files owned by others inside a shared folder.', 'Caution', 'All Linux', ['sticky-bit', 'shared', 'tmp']],
+  ['Set SetGID on Team Directory', 'chmod g+s /srv/team_share', 'File Permissions', 'Ensure new files created inside inherit the directory group.', 'Caution', 'All Linux', ['setgid', 'collaboration', 'group']],
+  ['List Extended File Attributes', 'lsattr file.txt', 'File Permissions', 'Display ext4/filesystem attributes such as immutable (i) or append-only (a).', 'Safe', 'All Linux', ['attributes', 'immutable', 'ext4']],
+  ['Make Critical File Immutable', 'sudo chattr +i important.conf', 'File Permissions', 'Lock a file so even root cannot modify or delete it until unlocked.', 'Advanced', 'All Linux', ['immutable', 'lock', 'chattr'], { riskWarning: 'Prevents package updates or admins from editing the file until chattr -i is run.' }],
+  ['Unlock Immutable File', 'sudo chattr -i important.conf', 'File Permissions', 'Remove the immutable attribute so a file can be edited or deleted.', 'Caution', 'All Linux', ['immutable', 'unlock', 'chattr']],
+  ['Find World-Writable Files', 'find / -xdev -type f -perm -0002 2>/dev/null', 'File Permissions', 'Audit the filesystem for files any local user can modify.', 'Safe', 'All Linux', ['audit', 'security', 'permissions']],
+
+  // =========================================================================
+  // 5. User Management (18)
+  // =========================================================================
+  ['Show Current Username', 'whoami', 'User Management', 'Print the effective username of the current shell user.', 'Safe', 'All Linux', ['user', 'current', 'identity'], { beginnerFriendly: true, popular: true }],
+  ['Display User and Group IDs', 'id', 'User Management', 'Print your UID, GID, and all group memberships.', 'Safe', 'All Linux', ['uid', 'gid', 'groups'], { beginnerFriendly: true }],
+  ['List Currently Logged-In Users', 'who', 'User Management', 'Show all users currently logged into the system.', 'Safe', 'All Linux', ['sessions', 'logged-in', 'users']],
+  ['Show Users and Active Commands', 'w', 'User Management', 'Display logged-in users, load average, and what each user is running.', 'Safe', 'All Linux', ['activity', 'sessions', 'uptime']],
+  ['Create Interactive New User', 'sudo adduser alice', 'User Management', 'Create a user with home directory, shell, and password prompt.', 'Caution', 'Ubuntu / Debian', ['create', 'adduser', 'sudo']],
+  ['Create User with Home (Low-Level)', 'sudo useradd -m -s /bin/bash alice', 'User Management', 'Create a new account with a home directory and Bash shell.', 'Caution', 'All Linux', ['useradd', 'create', 'sudo']],
+  ['Change User Password', 'passwd', 'User Management', 'Update your own account password (or sudo passwd <user>).', 'Caution', 'All Linux', ['password', 'security', 'account'], { beginnerFriendly: true }],
+  ['Grant Sudo Privileges to User', 'sudo usermod -aG sudo alice', 'User Management', 'Add a user to the sudo group for administrative access.', 'Advanced', 'Ubuntu / Debian', ['sudo', 'admin', 'privileges'], { riskWarning: 'Grants full root-equivalent administrative rights to that account.' }],
+  ['Lock a User Account', 'sudo usermod -L alice', 'User Management', 'Disable password login for an account without deleting files.', 'Caution', 'All Linux', ['lock', 'disable', 'security']],
+  ['Unlock a User Account', 'sudo usermod -U alice', 'User Management', 'Re-enable password login for a previously locked user.', 'Caution', 'All Linux', ['unlock', 'enable']],
+  ['Change User Default Login Shell', 'chsh -s /bin/bash', 'User Management', 'Switch your default login shell (e.g. bash or zsh).', 'Safe', 'All Linux', ['shell', 'bash', 'zsh']],
+  ['Delete User Keeping Home Files', 'sudo deluser alice', 'User Management', 'Remove a user account while preserving their home directory.', 'Caution', 'Ubuntu / Debian', ['delete', 'remove', 'user']],
+  ['Delete User and Home Directory', 'sudo userdel -r alice', 'User Management', 'Remove a user account along with their home folder and mail spool.', 'Advanced', 'All Linux', ['delete', 'purge', 'user'], { riskWarning: 'Permanently erases all personal files inside the user home directory.' }],
+  ['Switch to Another User', 'su - alice', 'User Management', 'Start a login shell as another user.', 'Caution', 'All Linux', ['switch', 'login', 'user']],
+  ['Open Root Login Shell', 'sudo -i', 'User Management', 'Start an interactive root login shell using your sudo privileges.', 'Advanced', 'All Linux', ['root', 'admin', 'shell'], { riskWarning: 'Every command runs as superuser with zero guardrails.' }],
+  ['Check Password Expiration Info', 'chage -l $USER', 'User Management', 'Display password age, minimum days, and expiry rules for a user.', 'Safe', 'All Linux', ['expiry', 'aging', 'policy']],
+  ['List All Local System Users', 'cut -d: -f1 /etc/passwd', 'User Management', 'Print all usernames defined in /etc/passwd.', 'Safe', 'All Linux', ['list', 'passwd', 'accounts']],
+  ['Check Recent User Logins', 'last -n 10', 'User Management', 'Show the 10 most recent user logins and reboots.', 'Safe', 'All Linux', ['audit', 'logins', 'history']],
+
+  // =========================================================================
+  // 6. Group Management (16)
+  // =========================================================================
+  ['Show Your Group Memberships', 'groups', 'Group Management', 'List all groups the current user belongs to.', 'Safe', 'All Linux', ['groups', 'membership'], { beginnerFriendly: true }],
+  ['Show Specific User Groups', 'groups alice', 'Group Management', 'List all groups assigned to a specific username.', 'Safe', 'All Linux', ['groups', 'user', 'inspect']],
+  ['List All System Groups', 'getent group', 'Group Management', 'Display every local and directory-backed group on the system.', 'Safe', 'All Linux', ['list', 'etc-group', 'all']],
+  ['Create a New Group', 'sudo groupadd developers', 'Group Management', 'Create a new user group with a unique GID.', 'Caution', 'All Linux', ['create', 'groupadd', 'sudo']],
+  ['Add User to Existing Group', 'sudo usermod -aG docker $USER', 'Group Management', 'Append a user to a supplementary group without removing existing ones.', 'Caution', 'All Linux', ['usermod', 'append', 'group'], { riskWarning: 'Always include -a alongside -G; omitting -a replaces all existing groups.' }],
+  ['Remove User from a Group', 'sudo gpasswd -d alice docker', 'Group Management', 'Remove a specific user from a group safely.', 'Caution', 'All Linux', ['remove', 'gpasswd', 'sudo']],
+  ['Rename an Existing Group', 'sudo groupmod -n devs developers', 'Group Management', 'Change the name of a group while keeping its GID intact.', 'Caution', 'All Linux', ['rename', 'groupmod', 'sudo']],
+  ['Delete a Group', 'sudo groupdel developers', 'Group Management', 'Remove a group definition from the system.', 'Caution', 'All Linux', ['delete', 'groupdel', 'sudo']],
+  ['Switch Primary Group Temporarily', 'newgrp docker', 'Group Management', 'Activate a newly added group in your current terminal without logging out.', 'Safe', 'All Linux', ['session', 'newgrp', 'activate']],
+  ['List Members of a Group', 'getent group sudo', 'Group Management', 'Inspect which users belong to a specific group such as sudo.', 'Safe', 'All Linux', ['members', 'audit', 'sudo']],
+  ['Add User via gpasswd', 'sudo gpasswd -a alice developers', 'Group Management', 'Add a user to a group using gpasswd.', 'Caution', 'All Linux', ['add', 'gpasswd', 'sudo']],
+  ['Assign Group Administrator', 'sudo gpasswd -A alice developers', 'Group Management', 'Allow a non-root user to manage members of a specific group.', 'Advanced', 'All Linux', ['admin', 'delegate', 'gpasswd']],
+  ['Change Group GID Number', 'sudo groupmod -g 2050 developers', 'Group Management', 'Update the numeric Group ID of an existing group.', 'Advanced', 'All Linux', ['gid', 'groupmod'], { riskWarning: 'Files previously owned by the old GID must be updated manually.' }],
+  ['Verify Group File Integrity', 'sudo grpck', 'Group Management', 'Check /etc/group and /etc/gshadow for formatting or consistency errors.', 'Safe', 'All Linux', ['verify', 'audit', 'etc-group']],
+  ['Count Total System Groups', 'wc -l < /etc/group', 'Group Management', 'Count how many groups exist in /etc/group.', 'Safe', 'All Linux', ['count', 'groups']],
+  ['Run Command with Specific Group', 'sg developers -c "touch shared.txt"', 'Group Management', 'Execute a single command under a different active group.', 'Safe', 'All Linux', ['sg', 'execute', 'group']],
+
+  // =========================================================================
+  // 7. System Information (18)
+  // =========================================================================
+  ['Show Kernel & OS Architecture', 'uname -a', 'System Information', 'Print kernel name, hostname, release version, and CPU architecture.', 'Safe', 'All Linux', ['kernel', 'arch', 'uname'], { beginnerFriendly: true, popular: true }],
+  ['Check Linux Distribution Info', 'cat /etc/os-release', 'System Information', 'Display distro name, version ID, and codename.', 'Safe', 'All Linux', ['distro', 'version', 'os'], { beginnerFriendly: true, popular: true }],
+  ['Show LSB Distribution Details', 'lsb_release -a', 'System Information', 'Print Linux Standard Base distro release and codename.', 'Safe', 'Ubuntu / Debian', ['distro', 'lsb', 'release'], { beginnerFriendly: true }],
+  ['Check System Uptime & Load', 'uptime', 'System Information', 'Show how long the system has been running and 1/5/15 min load averages.', 'Safe', 'All Linux', ['uptime', 'load', 'boot'], { beginnerFriendly: true, popular: true }],
+  ['Show Host & System Summary', 'hostnamectl', 'System Information', 'Display hostname, chassis, OS, kernel, and architecture via systemd.', 'Safe', 'Systemd / Modern Linux', ['hostname', 'os', 'systemd'], { beginnerFriendly: true }],
+  ['Set System Hostname', 'sudo hostnamectl set-hostname linux-workstation', 'System Information', 'Persistently change the computer hostname.', 'Caution', 'Systemd / Modern Linux', ['hostname', 'rename', 'sudo']],
+  ['Show Kernel Name & Release', 'uname -sr', 'System Information', 'Print the kernel name and currently running Linux release version.', 'Safe', 'All Linux', ['kernel', 'version', 'uname'], { beginnerFriendly: true }],
+  ['Check CPU Architecture', 'uname -m', 'System Information', 'Display machine hardware architecture (e.g. x86_64 or aarch64).', 'Safe', 'All Linux', ['arch', '64bit', 'arm']],
+  ['Show System Boot Timestamp', 'uptime -s', 'System Information', 'Print the exact date and time when the machine last booted.', 'Safe', 'All Linux', ['boot', 'timestamp', 'uptime']],
+  ['View Locale & Language Settings', 'localectl status', 'System Information', 'Show active system locale and keyboard layout settings.', 'Safe', 'Systemd / Modern Linux', ['locale', 'language', 'keyboard']],
+  ['Show Timezone & NTP Sync', 'timedatectl', 'System Information', 'Inspect local time, UTC time, timezone, and NTP clock sync status.', 'Safe', 'Systemd / Modern Linux', ['time', 'ntp', 'timezone'], { popular: true }],
+  ['Set System Timezone', 'sudo timedatectl set-timezone UTC', 'System Information', 'Change the system timezone cleanly.', 'Caution', 'Systemd / Modern Linux', ['timezone', 'clock', 'sudo']],
+  ['Check Graphical Session Type', 'echo $XDG_SESSION_TYPE', 'System Information', 'Check whether your desktop session is running on x11 or wayland.', 'Safe', 'All Linux', ['x11', 'wayland', 'desktop'], { beginnerFriendly: true }],
+  ['Show Desktop Environment', 'echo $XDG_CURRENT_DESKTOP', 'System Information', 'Display the name of the active desktop environment (e.g. MATE, Cinnamon).', 'Safe', 'All Linux', ['desktop', 'mate', 'cinnamon'], { beginnerFriendly: true }],
+  ['Display Full System Overview', 'inxi -Fxz', 'System Information', 'Print a clean hardware, distro, and driver report with sensitive IDs masked.', 'Safe', 'Linux Mint', ['inxi', 'report', 'hardware'], { popular: true }],
+  ['Show Lightweight System Fetch', 'neofetch', 'System Information', 'Display OS, kernel, desktop, CPU, and RAM summary in terminal.', 'Safe', 'All Linux', ['fetch', 'specs', 'summary'], { beginnerFriendly: true }],
+  ['List System Users & Reboots', 'last reboot -n 5', 'System Information', 'Inspect the timestamps of the last 5 system reboots.', 'Safe', 'All Linux', ['reboot', 'history', 'uptime']],
+  ['Check Init System Name', 'ps -p 1 -o comm=', 'System Information', 'Verify whether PID 1 is systemd or another init process.', 'Safe', 'All Linux', ['init', 'systemd', 'pid1']],
+
+  // =========================================================================
+  // 8. CPU Information (16)
+  // =========================================================================
+  ['Show Full CPU Architecture', 'lscpu', 'CPU Information', 'Display CPU model, cores, threads, caches, and virtualization flags.', 'Safe', 'All Linux', ['cpu', 'cores', 'threads'], { beginnerFriendly: true, popular: true }],
+  ['Count Logical CPU Cores', 'nproc', 'CPU Information', 'Print the number of processing units available to the current process.', 'Safe', 'All Linux', ['cores', 'threads', 'parallel'], { beginnerFriendly: true }],
+  ['Inspect Raw /proc/cpuinfo', 'cat /proc/cpuinfo', 'CPU Information', 'View per-core detailed processor specifications and flags.', 'Safe', 'All Linux', ['proc', 'flags', 'cpuinfo']],
+  ['Check CPU Model Name', 'grep -m 1 "model name" /proc/cpuinfo', 'CPU Information', 'Print the exact CPU brand and model string.', 'Safe', 'All Linux', ['model', 'intel', 'amd'], { beginnerFriendly: true }],
+  ['Monitor Real-Time CPU Clock', 'watch -n 1 "grep MHz /proc/cpuinfo"', 'CPU Information', 'Live-refresh current clock speeds of every CPU thread.', 'Safe', 'All Linux', ['clock', 'frequency', 'mhz']],
+  ['Check Hardware Virtualization Support', 'grep -E -c "(vmx|svm)" /proc/cpuinfo', 'CPU Information', 'Verify if Intel VT-x (vmx) or AMD-V (svm) is enabled (> 0 means yes).', 'Safe', 'All Linux', ['kvm', 'virtualization', 'vt-x']],
+  ['Check Active CPU Scaling Governor', 'cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor', 'CPU Information', 'See whether CPU frequency scaling uses powersave or performance.', 'Safe', 'All Linux', ['governor', 'powersave', 'performance']],
+  ['Check Available CPU Governors', 'cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors', 'CPU Information', 'List all supported CPU power governors on this kernel.', 'Safe', 'All Linux', ['governor', 'cpufreq']],
+  ['Inspect CPU Vulnerabilities', 'grep . /sys/devices/system/cpu/vulnerabilities/*', 'CPU Information', 'Check kernel mitigation status for Spectre, Meltdown, and other CPU flaws.', 'Safe', 'All Linux', ['security', 'mitigations', 'spectre']],
+  ['List CPU Cache Sizes', 'lscpu -C', 'CPU Information', 'Display L1d, L1i, L2, and L3 processor cache sizes.', 'Safe', 'All Linux', ['cache', 'l3', 'lscpu']],
+  ['Check Per-Core CPU Utilization', 'mpstat -P ALL 1 3', 'CPU Information', 'Measure user, system, iowait, and idle % per core (from sysstat).', 'Safe', 'All Linux', ['utilization', 'iowait', 'mpstat']],
+  ['Show Top CPU-Consuming Processes', 'ps -eo pid,comm,%cpu --sort=-%cpu | head -n 10', 'CPU Information', 'List the top 10 processes currently using the most CPU.', 'Safe', 'All Linux', ['top', 'processes', 'cpu'], { popular: true }],
+  ['Check System Load Averages', 'cat /proc/loadavg', 'CPU Information', 'Inspect 1m, 5m, 15m load averages and runnable task count.', 'Safe', 'All Linux', ['load', 'queue', 'proc']],
+  ['Check CPU Temperature Sensors', 'sensors', 'CPU Information', 'Read live CPU package and core temperatures (requires lm-sensors).', 'Safe', 'All Linux', ['temperature', 'thermal', 'sensors'], { beginnerFriendly: true }],
+  ['Inspect CPU Topology & NUMA', 'lscpu -e', 'CPU Information', 'Show extended table mapping each logical CPU to socket, core, and node.', 'Safe', 'All Linux', ['numa', 'topology', 'cores']],
+  ['Check 64-bit Long Mode Flag', 'grep -o -w lm /proc/cpuinfo | head -n 1', 'CPU Information', 'Confirm the processor supports 64-bit x86_64 instructions.', 'Safe', 'All Linux', ['64bit', 'flags', 'lm']],
+
+  // =========================================================================
+  // 9. RAM & Memory (16)
+  // =========================================================================
+  ['Show RAM & Swap Usage', 'free -h', 'RAM & Memory', 'Display total, used, free, cached RAM and swap in human units.', 'Safe', 'All Linux', ['ram', 'memory', 'swap'], { beginnerFriendly: true, popular: true }],
+  ['Watch Memory Usage Live', 'free -h -s 2', 'RAM & Memory', 'Refresh RAM and swap statistics every 2 seconds.', 'Safe', 'All Linux', ['live', 'monitor', 'ram']],
+  ['Inspect Detailed /proc/meminfo', 'head -n 20 /proc/meminfo', 'RAM & Memory', 'View MemTotal, MemAvailable, Buffers, Cached, and Dirty pages.', 'Safe', 'All Linux', ['meminfo', 'buffers', 'cached']],
+  ['Top Memory-Consuming Processes', 'ps -eo pid,comm,%mem,rss --sort=-%mem | head -n 10', 'RAM & Memory', 'List the 10 processes consuming the most physical RAM.', 'Safe', 'All Linux', ['ram', 'processes', 'rss'], { popular: true }],
+  ['Show Active Swap Devices', 'swapon --show', 'RAM & Memory', 'List enabled swap partitions or swapfiles, sizes, and priority.', 'Safe', 'All Linux', ['swap', 'partition', 'swapfile']],
+  ['Check Current Swappiness Value', 'cat /proc/sys/vm/swappiness', 'RAM & Memory', 'Inspect how aggressively the kernel moves pages to swap (0–200).', 'Safe', 'All Linux', ['swappiness', 'tuning', 'vm']],
+  ['Set Swappiness Temporarily', 'sudo sysctl vm.swappiness=10', 'RAM & Memory', 'Reduce swap aggressiveness until next reboot for snappier desktop RAM.', 'Caution', 'All Linux', ['swappiness', 'sysctl', 'performance']],
+  ['Check Virtual Memory Statistics', 'vmstat -s -S M', 'RAM & Memory', 'Print summary counters of memory allocations, paging, and swap in MB.', 'Safe', 'All Linux', ['vmstat', 'paging', 'stats']],
+  ['Monitor Memory & Swap Activity', 'vmstat 1 5', 'RAM & Memory', 'Sample memory, swap-in/out, and CPU stats every second 5 times.', 'Safe', 'All Linux', ['vmstat', 'swap', 'live']],
+  ['Inspect Physical RAM Slots & Speed', 'sudo dmidecode -t memory', 'RAM & Memory', 'Read SMBIOS tables for installed DIMM sizes, DDR type, and MHz speed.', 'Safe', 'All Linux', ['dimm', 'ddr4', 'hardware']],
+  ['Check Maximum Supported RAM', 'sudo dmidecode -t 16', 'RAM & Memory', 'Inspect motherboard maximum memory capacity and slot count.', 'Safe', 'All Linux', ['capacity', 'slots', 'dmidecode']],
+  ['Check Process Memory Map', 'pmap -x $(pgrep -n firefox)', 'RAM & Memory', 'Inspect detailed RSS and dirty memory breakdown for a running process.', 'Safe', 'All Linux', ['pmap', 'rss', 'debug']],
+  ['Check OOM Killer Events', 'dmesg -T | grep -i -E "oom|killed process"', 'RAM & Memory', 'Check kernel logs to see if any process was killed due to out-of-memory.', 'Safe', 'All Linux', ['oom', 'crash', 'dmesg']],
+  ['Create a 2GB Swapfile', 'sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile', 'RAM & Memory', 'Allocate a secure 2GB swap file on disk before formatting with mkswap.', 'Advanced', 'All Linux', ['swapfile', 'allocate', 'sudo'], { riskWarning: 'Ensure sufficient free disk space before allocating a swap file.' }],
+  ['Format & Enable Swapfile', 'sudo mkswap /swapfile && sudo swapon /swapfile', 'RAM & Memory', 'Initialize and activate a newly created swapfile.', 'Advanced', 'All Linux', ['mkswap', 'swapon', 'sudo']],
+  ['Check ZRAM Compressed Swap', 'zramctl', 'RAM & Memory', 'Inspect zram compressed memory devices and compression ratios.', 'Safe', 'All Linux', ['zram', 'compression', 'swap']],
+
+  // =========================================================================
+  // 10. Disk & Storage (18)
+  // =========================================================================
+  ['Check Disk Space Usage', 'df -h', 'Disk & Storage', 'View free and used space on all mounted filesystems.', 'Safe', 'All Linux', ['disk', 'space', 'df'], { beginnerFriendly: true, popular: true }],
+  ['Check Disk Space with Filesystem Type', 'df -hT', 'Disk & Storage', 'Display mounted partitions along with ext4/btrfs/vfat types.', 'Safe', 'All Linux', ['filesystem', 'ext4', 'btrfs'], { beginnerFriendly: true }],
+  ['Check Free Inodes', 'df -i', 'Disk & Storage', 'Inspect inode usage to detect file-count exhaustion on disks.', 'Safe', 'All Linux', ['inodes', 'filesystem', 'df']],
+  ['List Block Devices & Partitions', 'lsblk', 'Disk & Storage', 'Show all drives, partitions, sizes, and mount points in a tree.', 'Safe', 'All Linux', ['drives', 'partitions', 'lsblk'], { beginnerFriendly: true, popular: true }],
+  ['List Block Devices with UUIDs', 'lsblk -f', 'Disk & Storage', 'Display filesystem types, labels, UUIDs, and mount points.', 'Safe', 'All Linux', ['uuid', 'fstab', 'lsblk']],
+  ['Inspect Interactive Disk Usage (ncdu)', 'ncdu ~', 'Disk & Storage', 'Explore folder sizes interactively in terminal to locate large files.', 'Safe', 'All Linux', ['ncdu', 'cleanup', 'space'], { popular: true }],
+  ['Check Drive SMART Health', 'sudo smartctl -H /dev/sda', 'Disk & Storage', 'Run a SMART overall health status check on an SSD or HDD.', 'Safe', 'All Linux', ['smart', 'ssd', 'health']],
+  ['View Full Drive SMART Attributes', 'sudo smartctl -a /dev/nvme0n1', 'Disk & Storage', 'Inspect wear level, power-on hours, and temperature for NVMe/SATA drives.', 'Safe', 'All Linux', ['nvme', 'smartctl', 'wear']],
+  ['List Mounted Filesystems', 'findmnt', 'Disk & Storage', 'Display all currently mounted filesystems in a clean hierarchy.', 'Safe', 'All Linux', ['mount', 'findmnt', 'tree']],
+  ['Mount a Storage Device', 'sudo mount /dev/sdb1 /mnt/usb', 'Disk & Storage', 'Attach a partition to a local mount directory.', 'Caution', 'All Linux', ['mount', 'usb', 'sudo']],
+  ['Safely Unmount a Drive', 'sudo umount /mnt/usb', 'Disk & Storage', 'Flush buffers and detach a mounted filesystem safely.', 'Caution', 'All Linux', ['unmount', 'eject', 'sudo']],
+  ['Flush Pending Disk Writes', 'sync', 'Disk & Storage', 'Force buffered filesystem data to be written to physical storage.', 'Safe', 'All Linux', ['flush', 'cache', 'usb']],
+  ['Check Read/Write Disk I/O Stats', 'iostat -xz 1 3', 'Disk & Storage', 'Measure per-device disk throughput, queue depth, and utilization.', 'Safe', 'All Linux', ['iostat', 'nvme', 'throughput']],
+  ['Run SSD TRIM Manually', 'sudo fstrim -av', 'Disk & Storage', 'Discard unused blocks on all supported mounted SSD filesystems.', 'Caution', 'All Linux', ['ssd', 'trim', 'fstrim']],
+  ['Test Sequential Disk Read Speed', 'sudo hdparm -Tt /dev/sda', 'Disk & Storage', 'Benchmark cached and buffered read speed of a block device.', 'Safe', 'All Linux', ['benchmark', 'speed', 'hdparm']],
+  ['Check ext4 Filesystem Errors', 'sudo fsck -n /dev/sdb1', 'Disk & Storage', 'Perform a non-destructive read-only check of a filesystem.', 'Safe', 'All Linux', ['fsck', 'repair', 'dry-run'], { explanation: '-n performs a read-only check without making any changes.' }],
+  ['View /etc/fstab Mount Table', 'cat /etc/fstab', 'Disk & Storage', 'Inspect persistent mount points configured at boot.', 'Safe', 'All Linux', ['fstab', 'boot', 'mounts']],
+  ['List NVMe Namespaces & Drives', 'sudo nvme list', 'Disk & Storage', 'Display connected NVMe SSD models, capacities, and firmware versions.', 'Safe', 'All Linux', ['nvme', 'ssd', 'list']],
+
+  // =========================================================================
+  // 11. Partition Management (16)
+  // =========================================================================
+  ['List All Partition Tables', 'sudo fdisk -l', 'Partition Management', 'Display partition layouts and sizes for all detected disks.', 'Safe', 'All Linux', ['fdisk', 'gpt', 'mbr'], { popular: true }],
+  ['Show Block Device UUIDs & Labels', 'sudo blkid', 'Partition Management', 'Print UUID, PARTUUID, and filesystem type for every partition.', 'Safe', 'All Linux', ['uuid', 'blkid', 'fstab']],
+  ['Inspect Disk with Parted', 'sudo parted -l', 'Partition Management', 'Print GPT/MBR partition tables and alignment details.', 'Safe', 'All Linux', ['parted', 'gpt', 'table']],
+  ['Open Interactive Disk Partitioner', 'sudo cfdisk /dev/sdb', 'Partition Management', 'Launch a terminal-based visual partition table editor.', 'Advanced', 'All Linux', ['cfdisk', 'partition', 'disk'], { riskWarning: 'Modifying partition tables can erase all data on the drive.' }],
+  ['Format Partition as ext4', 'sudo mkfs.ext4 /dev/sdb1', 'Partition Management', 'Create a fresh ext4 Linux filesystem on a partition.', 'Advanced', 'All Linux', ['format', 'ext4', 'mkfs'], { riskWarning: 'DESTRUCTIVE: Formats the target partition and permanently erases existing data.' }],
+  ['Format Partition as FAT32', 'sudo mkfs.vfat -F 32 /dev/sdb1', 'Partition Management', 'Format a USB flash drive or EFI partition as cross-platform FAT32.', 'Advanced', 'All Linux', ['fat32', 'usb', 'format'], { riskWarning: 'DESTRUCTIVE: Erases all data on the target partition.' }],
+  ['Format Partition as exFAT', 'sudo mkfs.exfat /dev/sdb1', 'Partition Management', 'Format large flash drives for Windows, macOS, and Linux compatibility.', 'Advanced', 'All Linux', ['exfat', 'usb', 'format'], { riskWarning: 'DESTRUCTIVE: Erases all data on the target partition.' }],
+  ['Set ext4 Partition Label', 'sudo e2label /dev/sdb1 BackupDrive', 'Partition Management', 'Assign a human-readable volume label to an ext4 partition.', 'Caution', 'All Linux', ['label', 'ext4', 'rename']],
+  ['Grow ext4 Filesystem Online', 'sudo resize2fs /dev/sdb1', 'Partition Management', 'Expand an ext4 filesystem to fill an enlarged partition or LV.', 'Advanced', 'All Linux', ['resize', 'ext4', 'expand']],
+  ['Wipe Filesystem Signatures', 'sudo wipefs -a /dev/sdb', 'Partition Management', 'Erase filesystem/RAID signatures from a device before repartitioning.', 'Advanced', 'All Linux', ['wipe', 'clean', 'destructive'], { riskWarning: 'DESTRUCTIVE: Destroys partition table and filesystem headers on the target disk.' }],
+  ['Inform Kernel of Partition Changes', 'sudo partprobe /dev/sdb', 'Partition Management', 'Reload the kernel partition table without rebooting.', 'Caution', 'All Linux', ['kernel', 'reload', 'partprobe']],
+  ['Display LVM Physical Volumes', 'sudo pvs', 'Partition Management', 'List LVM physical volumes and free extents.', 'Safe', 'All Linux', ['lvm', 'pvs', 'storage']],
+  ['Display LVM Volume Groups', 'sudo vgs', 'Partition Management', 'Show LVM volume groups and available free space.', 'Safe', 'All Linux', ['lvm', 'vgs', 'storage']],
+  ['Display LVM Logical Volumes', 'sudo lvs', 'Partition Management', 'List LVM logical volumes, sizes, and attributes.', 'Safe', 'All Linux', ['lvm', 'lvs', 'storage']],
+  ['Extend LVM Volume + Filesystem', 'sudo lvextend -r -L +10G /dev/vg0/root', 'Partition Management', 'Add 10GB to an LVM logical volume and resize its filesystem automatically.', 'Advanced', 'All Linux', ['lvm', 'extend', 'resize']],
+  ['Inspect Btrfs Filesystem Usage', 'sudo btrfs filesystem usage /', 'Partition Management', 'Display detailed data, metadata, and unallocated space on Btrfs.', 'Safe', 'All Linux', ['btrfs', 'usage', 'subvolume']],
+
+  // =========================================================================
+  // 12. USB Devices (16)
+  // =========================================================================
+  ['List Connected USB Devices', 'lsusb', 'USB Devices', 'Display all USB hubs and attached peripherals with vendor/product IDs.', 'Safe', 'All Linux', ['usb', 'lsusb', 'devices'], { beginnerFriendly: true, popular: true }],
+  ['Show USB Device Tree & Speed', 'lsusb -t', 'USB Devices', 'Show USB bus hierarchy and negotiated speeds (480M, 5000M, etc.).', 'Safe', 'All Linux', ['usb3', 'speed', 'tree']],
+  ['Inspect Detailed USB Descriptors', 'lsusb -v | head -n 40', 'USB Devices', 'Print verbose USB endpoint, power draw, and descriptor info.', 'Safe', 'All Linux', ['descriptors', 'power', 'debug']],
+  ['Watch USB Connection Events', 'dmesg -w | grep -i usb', 'USB Devices', 'Monitor real-time kernel messages as you plug or unplug USB devices.', 'Safe', 'All Linux', ['dmesg', 'hotplug', 'troubleshoot'], { popular: true }],
+  ['List Removable USB Storage', 'lsblk -o NAME,SIZE,TRAN,MOUNTPOINT | grep usb', 'USB Devices', 'Filter lsblk output to show only USB-connected drives.', 'Safe', 'All Linux', ['flash-drive', 'usb', 'lsblk']],
+  ['Safely Power Off USB Drive', 'udisksctl power-off -b /dev/sdb', 'USB Devices', 'Safely spin down and power off a USB drive after unmounting.', 'Caution', 'All Linux', ['eject', 'safely-remove', 'udisksctl']],
+  ['Unmount USB via udisksctl', 'udisksctl unmount -b /dev/sdb1', 'USB Devices', 'Unmount a USB partition without requiring sudo.', 'Safe', 'All Linux', ['unmount', 'usb', 'user']],
+  ['Write ISO to USB Drive', 'sudo dd if=linux.iso of=/dev/sdb bs=4M status=progress oflag=sync', 'USB Devices', 'Flash a bootable Linux ISO directly onto a USB stick.', 'Advanced', 'All Linux', ['bootable', 'iso', 'dd'], { riskWarning: 'EXTREMELY DESTRUCTIVE if of=/dev/sdX points to the wrong drive! Verify with lsblk first.' }],
+  ['List USB Serial Ports', 'ls -l /dev/ttyUSB* /dev/ttyACM*', 'USB Devices', 'Locate connected Arduino, ESP32, or USB-to-UART serial adapters.', 'Safe', 'All Linux', ['serial', 'arduino', 'uart']],
+  ['Monitor Udev USB Events', 'udevadm monitor --subsystem-match=usb', 'USB Devices', 'Watch userspace udev rules and device node creation for USB hardware.', 'Safe', 'All Linux', ['udev', 'events', 'debug']],
+  ['List USB Storage Devices via SCSI', 'lsscsi', 'USB Devices', 'Display SCSI/SATA/USB storage devices and their /dev/sdX nodes.', 'Safe', 'All Linux', ['scsi', 'drives', 'usb']],
+  ['Check USB Autosuspend Setting', 'cat /sys/bus/usb/devices/*/power/control', 'USB Devices', 'Inspect power management state (auto vs on) for USB devices.', 'Safe', 'All Linux', ['power', 'autosuspend', 'usb']],
+  ['Inspect Webcams & Video USB Devices', 'v4l2-ctl --list-devices', 'USB Devices', 'List connected USB webcams and capture cards (/dev/video*).', 'Safe', 'All Linux', ['webcam', 'video', 'v4l2']],
+  ['List USB HID Input Devices', 'ls -l /dev/input/by-id/', 'USB Devices', 'View symbolic links for connected USB keyboards, mice, and controllers.', 'Safe', 'All Linux', ['keyboard', 'mouse', 'hid']],
+  ['Check USB Kernel Module Usage', 'lsmod | grep usb', 'USB Devices', 'List loaded Linux kernel drivers handling USB controllers and storage.', 'Safe', 'All Linux', ['drivers', 'lsmod', 'usb']],
+  ['Reset USB Device via usbreset', 'sudo usbreset 046d:c52b', 'USB Devices', 'Send a software USB reset to an unresponsive device by Vendor:Product ID.', 'Caution', 'All Linux', ['reset', 'hang', 'usbreset']],
+
+  // =========================================================================
+  // 13. Hardware Information (17)
+  // =========================================================================
+  ['List PCI Devices & GPUs', 'lspci', 'Hardware Information', 'Show all PCI/PCIe devices including GPU, Wi-Fi card, NVMe, and audio.', 'Safe', 'All Linux', ['pci', 'gpu', 'hardware'], { beginnerFriendly: true, popular: true }],
+  ['Show PCI Devices with Kernel Drivers', 'lspci -k', 'Hardware Information', 'Display every PCI device alongside its active kernel driver.', 'Safe', 'All Linux', ['drivers', 'gpu', 'lspci'], { popular: true }],
+  ['Show Graphics Card Details', 'lspci -nnk | grep -A 3 -E "VGA|3D|Display"', 'Hardware Information', 'Inspect GPU vendor ID, model, and loaded graphics driver.', 'Safe', 'All Linux', ['gpu', 'intel', 'nvidia', 'amd']],
+  ['List Full Hardware Tree', 'sudo lshw -short', 'Hardware Information', 'Print a concise structured inventory of every hardware component.', 'Safe', 'All Linux', ['inventory', 'lshw', 'specs']],
+  ['Check BIOS/UEFI Version', 'sudo dmidecode -t bios', 'Hardware Information', 'Read motherboard BIOS/UEFI vendor, version, and release date.', 'Safe', 'All Linux', ['bios', 'uefi', 'firmware']],
+  ['Check Laptop/PC Model & Serial', 'sudo dmidecode -t system', 'Hardware Information', 'Display system manufacturer, product name, and serial number.', 'Safe', 'All Linux', ['model', 'laptop', 'dmidecode']],
+  ['Read Thermal Zones', 'cat /sys/class/thermal/thermal_zone*/temp', 'Hardware Information', 'Read raw hardware temperatures in millidegrees Celsius.', 'Safe', 'All Linux', ['temperature', 'thermal', 'cooling']],
+  ['Check Laptop Battery Health', 'upower -i $(upower -e | grep BAT)', 'Hardware Information', 'Inspect battery percentage, design capacity, current capacity, and wear.', 'Safe', 'All Linux', ['battery', 'laptop', 'health'], { popular: true }],
+  ['List Power Supply Status', 'acpi -V', 'Hardware Information', 'Show battery level, AC adapter state, and thermal info.', 'Safe', 'All Linux', ['acpi', 'battery', 'thermal']],
+  ['Detect & Configure Hardware Sensors', 'sudo sensors-detect --auto', 'Hardware Information', 'Probe motherboard chips to enable fan and temperature readings.', 'Caution', 'All Linux', ['sensors', 'fans', 'probe']],
+  ['Show Fan Speeds & Voltages', 'sensors -f', 'Hardware Information', 'Display hardware temperatures in Fahrenheit along with fan RPM.', 'Safe', 'All Linux', ['fans', 'rpm', 'sensors']],
+  ['Check UEFI Firmware Mode', 'ls /sys/firmware/efi', 'Hardware Information', 'Verify if Linux booted in modern UEFI mode (directory exists) vs Legacy BIOS.', 'Safe', 'All Linux', ['uefi', 'efi', 'boot']],
+  ['Check Secure Boot State', 'mokutil --sb-state', 'Hardware Information', 'Check whether UEFI Secure Boot is currently enabled or disabled.', 'Safe', 'All Linux', ['secure-boot', 'uefi', 'mokutil']],
+  ['List Audio & Video Codecs / DRM', 'ls /sys/class/drm/', 'Hardware Information', 'List detected GPU display connectors (eDP, HDMI, DP).', 'Safe', 'All Linux', ['drm', 'hdmi', 'display']],
+  ['Inspect Thunderbolt / USB4 Devices', 'boltctl list', 'Hardware Information', 'List authorized and connected Thunderbolt devices.', 'Safe', 'All Linux', ['thunderbolt', 'dock', 'boltctl']],
+  ['Check TPM 2.0 Security Chip', 'ls -l /dev/tpm*', 'Hardware Information', 'Verify whether a hardware Trusted Platform Module device is exposed.', 'Safe', 'All Linux', ['tpm', 'security', 'hardware']],
+  ['Inspect Input Devices', 'cat /proc/bus/input/devices', 'Hardware Information', 'List touchpads, keyboards, mice, and hardware buttons detected by kernel.', 'Safe', 'All Linux', ['touchpad', 'input', 'devices']],
+
+  // =========================================================================
+  // 14. Networking (18)
+  // =========================================================================
+  ['Show Network Interfaces & IPs', 'ip addr', 'Networking', 'Display all network interfaces along with IPv4 and IPv6 addresses.', 'Safe', 'All Linux', ['ip', 'interfaces', 'network'], { beginnerFriendly: true, popular: true }],
+  ['Show Link State & MAC Addresses', 'ip link show', 'Networking', 'Check whether network interfaces are UP/DOWN and inspect MAC addresses.', 'Safe', 'All Linux', ['mac', 'link', 'ethernet'], { beginnerFriendly: true }],
+  ['Display Routing Table', 'ip route', 'Networking', 'Show default gateway and subnet routing rules.', 'Safe', 'All Linux', ['gateway', 'route', 'network'], { popular: true }],
+  ['List Listening Ports & Processes', 'ss -tulnp', 'Networking', 'Show active TCP/UDP listening sockets and the owning programs.', 'Safe', 'All Linux', ['ports', 'sockets', 'ss'], { popular: true, explanation: '-t TCP, -u UDP, -l listening, -n numeric ports, -p show process (use sudo for all processes).' }],
+  ['Show All Active Network Connections', 'ss -tunap', 'Networking', 'Display both established connections and listening ports.', 'Safe', 'All Linux', ['connections', 'tcp', 'udp']],
+  ['Test Connectivity with Ping', 'ping -c 4 1.1.1.1', 'Networking', 'Send 4 ICMP echo requests to test reachability and latency.', 'Safe', 'All Linux', ['ping', 'latency', 'connectivity'], { beginnerFriendly: true, popular: true }],
+  ['Show NetworkManager Device Status', 'nmcli device status', 'Networking', 'Check Ethernet, Wi-Fi, and loopback device states managed by NetworkManager.', 'Safe', 'All Linux', ['nmcli', 'status', 'networkmanager'], { beginnerFriendly: true }],
+  ['List Saved Network Connections', 'nmcli connection show', 'Networking', 'List all saved Wi-Fi, Ethernet, and VPN connection profiles.', 'Safe', 'All Linux', ['profiles', 'nmcli', 'saved']],
+  ['Bring Network Interface Up', 'sudo ip link set eth0 up', 'Networking', 'Activate a specific network interface.', 'Caution', 'All Linux', ['interface', 'up', 'sudo']],
+  ['Bring Network Interface Down', 'sudo ip link set eth0 down', 'Networking', 'Disable a specific network interface immediately.', 'Caution', 'All Linux', ['interface', 'down', 'sudo'], { riskWarning: 'Will drop active SSH or network traffic using that interface.' }],
+  ['Check Ethernet Link Speed', 'ethtool eth0', 'Networking', 'Inspect negotiated link speed (1000Mb/s), duplex, and link detection.', 'Safe', 'All Linux', ['ethernet', 'gigabit', 'ethtool']],
+  ['Renew DHCP Lease', 'sudo dhclient -r && sudo dhclient', 'Networking', 'Release current DHCP IP address and request a fresh lease.', 'Caution', 'Ubuntu / Debian', ['dhcp', 'renew', 'ip']],
+  ['Show Neighbor ARP/NDP Table', 'ip neigh', 'Networking', 'Display local LAN IP-to-MAC address mappings.', 'Safe', 'All Linux', ['arp', 'mac', 'lan']],
+  ['Monitor Live Bandwidth Usage', 'nload', 'Networking', 'Display real-time incoming and outgoing network traffic graphs.', 'Safe', 'All Linux', ['bandwidth', 'speed', 'monitor']],
+  ['Monitor Per-Process Bandwidth', 'sudo nethogs', 'Networking', 'Group live network bandwidth consumption by individual process.', 'Safe', 'All Linux', ['bandwidth', 'processes', 'nethogs']],
+  ['Show Socket Summary Statistics', 'ss -s', 'Networking', 'Print aggregate counts of TCP, UDP, and RAW sockets.', 'Safe', 'All Linux', ['sockets', 'summary', 'stats']],
+  ['Restart NetworkManager Service', 'sudo systemctl restart NetworkManager', 'Networking', 'Restart the desktop network daemon to recover stuck connections.', 'Caution', 'Systemd / Modern Linux', ['restart', 'networkmanager', 'sudo']],
+  ['Check Hostname Resolution Config', 'cat /etc/hosts', 'Networking', 'Inspect static local hostname-to-IP overrides.', 'Safe', 'All Linux', ['hosts', 'local', 'dns']],
+
+  // =========================================================================
+  // 15. Wi-Fi Commands (16)
+  // =========================================================================
+  ['Scan Nearby Wi-Fi Networks', 'nmcli device wifi list', 'Wi-Fi Commands', 'List nearby SSIDs, channels, signal strength, and security modes.', 'Safe', 'All Linux', ['wifi', 'scan', 'ssid'], { beginnerFriendly: true, popular: true }],
+  ['Rescan Wi-Fi Access Points', 'nmcli device wifi rescan', 'Wi-Fi Commands', 'Force the wireless adapter to refresh nearby Wi-Fi networks.', 'Safe', 'All Linux', ['rescan', 'wifi', 'refresh']],
+  ['Connect to Wi-Fi Network', 'nmcli device wifi connect "SSID" password "PASSWORD"', 'Wi-Fi Commands', 'Connect to a WPA2/WPA3 Wi-Fi access point from the terminal.', 'Caution', 'All Linux', ['connect', 'ssid', 'password'], { popular: true, riskWarning: 'Avoid saving sensitive passwords in shell history; use --ask to prompt securely.' }],
+  ['Connect to Wi-Fi with Hidden Prompt', 'nmcli --ask device wifi connect "SSID"', 'Wi-Fi Commands', 'Connect to Wi-Fi while prompting interactively for the password.', 'Safe', 'All Linux', ['connect', 'secure', 'nmcli'], { beginnerFriendly: true }],
+  ['Show Saved Wi-Fi Password', 'nmcli device wifi show-password', 'Wi-Fi Commands', 'Display the currently connected Wi-Fi password and QR code.', 'Caution', 'All Linux', ['password', 'qr', 'wifi']],
+  ['Turn Wi-Fi Radio Off', 'nmcli radio wifi off', 'Wi-Fi Commands', 'Disable the wireless radio cleanly via NetworkManager.', 'Safe', 'All Linux', ['radio', 'off', 'airplane']],
+  ['Turn Wi-Fi Radio On', 'nmcli radio wifi on', 'Wi-Fi Commands', 'Re-enable the wireless radio via NetworkManager.', 'Safe', 'All Linux', ['radio', 'on', 'wifi'], { beginnerFriendly: true }],
+  ['Check Hardware/Software Radio Blocks', 'rfkill list', 'Wi-Fi Commands', 'Check if Wi-Fi or Bluetooth is soft-blocked or hard-blocked.', 'Safe', 'All Linux', ['rfkill', 'blocked', 'hardware'], { popular: true }],
+  ['Unblock Soft-Blocked Wi-Fi', 'sudo rfkill unblock wifi', 'Wi-Fi Commands', 'Clear a software radio block preventing Wi-Fi from turning on.', 'Safe', 'All Linux', ['rfkill', 'unblock', 'fix']],
+  ['Show Wireless Interface Signal Stats', 'iwconfig', 'Wi-Fi Commands', 'Display wireless ESSID, frequency, bit rate, and link quality.', 'Safe', 'All Linux', ['signal', 'bitrate', 'iwconfig']],
+  ['Inspect Modern nl80211 Wi-Fi Link', 'iw dev wlan0 link', 'Wi-Fi Commands', 'Show connected BSSID, channel frequency, RX/TX rates, and RSSI.', 'Safe', 'All Linux', ['iw', 'rssi', 'link']],
+  ['Check Wi-Fi Adapter Capabilities', 'iw list | head -n 45', 'Wi-Fi Commands', 'Inspect supported Wi-Fi bands (2.4GHz/5GHz/6GHz) and modes.', 'Safe', 'All Linux', ['capabilities', '5ghz', 'iw']],
+  ['Create a Wi-Fi Hotspot', 'nmcli device wifi hotspot ifname wlan0 ssid MyHotspot password "StrongPassword123"', 'Wi-Fi Commands', 'Share your wired connection over a local Wi-Fi hotspot.', 'Caution', 'All Linux', ['hotspot', 'ap', 'share']],
+  ['Forget Saved Wi-Fi Profile', 'nmcli connection delete "OldNetwork"', 'Wi-Fi Commands', 'Remove a saved Wi-Fi profile and its stored credentials.', 'Caution', 'All Linux', ['forget', 'delete', 'wifi']],
+  ['Set Wi-Fi Regulatory Domain', 'sudo iw reg set US', 'Wi-Fi Commands', 'Set wireless country regulatory channels (replace US with your country code).', 'Caution', 'All Linux', ['regulatory', 'channels', 'iw']],
+  ['Monitor Live Wi-Fi Signal Level', 'watch -n 1 "grep wlan /proc/net/wireless"', 'Wi-Fi Commands', 'Live-monitor wireless link quality, signal dBm, and noise floor.', 'Safe', 'All Linux', ['signal', 'dbm', 'watch']],
+];
